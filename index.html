@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Chair's First Review – alignment sample</title>
+<style>
+:root{--navy:#0b2a5b;--gold:#b98b2c;--ink:#16181d;--mute:#545b67;--bg:#f5f4f0;--panel:#fff;--line:#d9d5cc;--hit:#fdecc8;--ok:#1f6b3d;--okbg:#e4f1e8;--bad:#9b2c1f;--badbg:#fbe7e3}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:28px max(5vw,16px) 22px;font-family:"Segoe UI",Helvetica,Arial,sans-serif}
+header h1{margin:0 0 6px;font-size:clamp(24px,3.4vw,32px);line-height:1.2}
+header p{margin:0;max-width:70ch;color:#dbe3f1}
+header .bar{height:4px;width:72px;background:var(--gold);margin:0 0 14px}
+main{max-width:980px;margin:0 auto;padding:20px max(4vw,14px) 40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.card h2{font:700 19px "Segoe UI",Helvetica,Arial,sans-serif;color:var(--navy);margin:0 0 10px}
+.part{border-left:4px solid var(--line);padding:6px 0 6px 14px;margin:0 0 14px}
+.part b{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);display:block}
+.part.flag{border-color:var(--gold);background:var(--hit)}
+.q{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600;margin:4px 0 8px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;font-family:"Segoe UI",Helvetica,Arial,sans-serif}
+.btns button,.next{font:inherit;font-weight:600;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;cursor:pointer}
+.btns button:focus-visible,.next:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fb{display:none;margin-top:12px;padding:12px 14px;border-radius:8px;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px}
+.fb.show{display:block}.fb.ok{background:var(--okbg);color:#123d22}.fb.no{background:var(--badbg);color:#4a140c}
+.comment{margin-top:10px;padding:12px 14px;border:1px dashed var(--gold);border-radius:8px;background:#fffdf7;display:none}
+.comment.show{display:block}
+.comment b{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;color:var(--gold)}
+.steps{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;color:var(--mute);margin:0 0 10px}
+ul.tl{list-style:none;padding:0;margin:0;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px}
+ul.tl li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.tl li span{font-weight:700;color:var(--navy)}
+footer{max-width:980px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--mute);font:14px "Segoe UI",Helvetica,Arial,sans-serif}
+footer a{color:var(--navy);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"></div>
+  <h1>A chair's first review</h1>
+  <p>A two-minute sample of how I read a candidate's first Chapter 1 draft: check that the problem, purpose, and research questions line up, then write comments that move the student forward. Made by Keith Pace for Regent University's School of Education dissertation chair role. The candidate and study are fictional.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>The draft (excerpt)</h2>
+    <p class="steps">Ed.D. candidate, Christian School Leadership concentration</p>
+    <div class="part" id="p1"><b>Problem statement</b>Teacher turnover in small Christian schools in the Southeast has risen since 2020, and administrators report that new teachers leave within three years.</div>
+    <div class="part" id="p2"><b>Purpose</b>The purpose of this qualitative case study is to explore how mentoring programs affect student achievement in Christian schools.</div>
+    <div class="part" id="p3"><b>Research question</b>RQ1: How do first-year teachers in small Christian schools describe the support that influenced their decision to stay or leave?</div>
+  </section>
+  <section class="card" aria-live="polite">
+    <h2 id="qh">Check 1 of 3</h2>
+    <p class="q" id="q"></p>
+    <div class="btns" id="btns"></div>
+    <div class="fb" id="fb"></div>
+    <div class="comment" id="cm"></div>
+    <p style="margin:14px 0 0"><button class="next" id="next" hidden>Next check</button></p>
+  </section>
+  <section class="card">
+    <h2>How I chair: the two-week loop</h2>
+    <ul class="tl">
+      <li><span>Day 0</span>Candidate submits a draft. I acknowledge it within 24 hours on weekdays.</li>
+      <li><span>Days 1–10</span>Full read with margin comments. Each comment names the issue, why it matters, and one next step.</li>
+      <li><span>Day 10–14</span>Return the draft with a short summary: the top three priorities, in order.</li>
+      <li><span>Optional</span>A 20-minute call to talk through the summary, so nothing waits on email.</li>
+      <li><span>Every draft</span>Check the dissertation handbook procedures and APA formatting, and ask how AI was used, if at all.</li>
+    </ul>
+  </section>
+</main>
+<footer><p>Keith Pace · <a href="Keith-Pace-Resume.pdf">Résumé (PDF)</a> · keithpace@me.com</p></footer>
+<script>
+const C=[
+{q:"Do the problem and the purpose point at the same outcome?",a:["They match","They drift apart"],right:1,
+ok:"Right. The problem is teacher turnover, but the purpose has shifted to student achievement. A committee will catch that drift right away.",
+no:"Look again. The problem is about teachers leaving; the purpose measures student achievement. Those are two different studies.",
+hl:["p1","p2"],cm:"The problem is about teachers leaving; the purpose has moved to student achievement. Which one do you want to study? Your RQ suggests retention. If so, revise the purpose to: “…to explore how first-year teachers describe the mentoring and support that shaped their decision to stay or leave.”"},
+{q:"Does the research question fit a qualitative case study?",a:["Yes, it fits","No, it needs a different design"],right:0,
+ok:"Right. “How do teachers describe…” asks for experiences in their own words, which is exactly what a qualitative case study collects.",
+no:"It actually fits well. “How do teachers describe…” is an open, experience-focused question, which suits interviews and a case study.",
+hl:["p3"],cm:"Good RQ: open, experience-focused, and answerable through interviews. Next step: define “small Christian school” (enrollment cap? accreditation?) so your case boundaries are clear in Chapter 3."},
+{q:"After the purpose is revised, do all three parts align?",a:["Yes, aligned","Still misaligned"],right:0,
+ok:"Right. Turnover (problem), how teachers experience support (purpose), and how they describe it (RQ) now tell one story. That alignment carries into Chapter 3.",
+no:"With the revised purpose, all three now point at retention and teachers' experience of support, so the chapter holds together.",
+hl:["p1","p2","p3"],cm:"Summary for this draft: (1) revise the purpose to match the retention problem; (2) define the case boundaries; (3) add two recent citations (2022 or later) to support the turnover claim. Strong start. Send the revision when ready and I will return it within two weeks."}];
+let i=0;const $=id=>document.getElementById(id);
+function show(){const c=C[i];$("qh").textContent="Check "+(i+1)+" of 3";$("q").textContent=c.q;
+["p1","p2","p3"].forEach(p=>$(p).classList.remove("flag"));c.hl.forEach(p=>$(p).classList.add("flag"));
+$("fb").className="fb";$("cm").className="comment";$("next").hidden=true;
+if(i===2){$("p2").innerHTML="<b>Purpose (revised)</b>The purpose of this qualitative case study is to explore how first-year teachers in small Christian schools describe the mentoring and support that shaped their decision to stay or leave.";}
+const b=$("btns");b.innerHTML="";c.a.forEach((t,k)=>{const x=document.createElement("button");x.textContent=t;x.onclick=()=>{const f=$("fb");f.className="fb show "+(k===c.right?"ok":"no");f.textContent=k===c.right?c.ok:c.no;$("cm").className="comment show";$("cm").innerHTML="<b>Chair comment</b><br>"+c.cm;$("next").hidden=i===2;};b.appendChild(x);});}
+$("next").onclick=()=>{i++;show();};show();
+</script>
+</body>
+</html>
